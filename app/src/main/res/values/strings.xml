@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Campus Lost &amp; Found</string>
+    <string name="starter_title">Campus Lost &amp; Found</string>
+    <string name="starter_body">This is the starter project. Replace this screen with your welcome screen, and put each class in the package the README lists for it.</string>
+</resources>
