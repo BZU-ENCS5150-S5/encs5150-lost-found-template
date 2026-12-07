@@ -4,7 +4,6 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-/** Placeholder launcher screen. Your team replaces it with the welcome screen (Section 3.1). */
 public class MainActivity extends AppCompatActivity {
 
     @Override

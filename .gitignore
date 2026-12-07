@@ -12,7 +12,6 @@
 *.aab
 
 # Server
-server/.env
 server/api/target/
 server/api/.mvn/wrapper/maven-wrapper.jar
 

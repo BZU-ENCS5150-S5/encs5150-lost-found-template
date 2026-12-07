@@ -1,43 +1,15 @@
-# The course's shared Lost & Found server: a MySQL database and the REST API.
-#
-#   docker compose up -d --build    start it (first run downloads and builds, a few minutes)
-#   docker compose logs -f api      watch the API log
-#   docker compose down             stop it, keep the data
-#   docker compose down -v          stop it and wipe the data; the next start seeds it again
-#
-# The API answers on http://localhost:8080 (from the emulator: http://10.0.2.2:8080).
-
 services:
-  db:
+  mysql:
     image: mysql:8.4
     environment:
       MYSQL_DATABASE: lostfound
       MYSQL_USER: lostfound
       MYSQL_PASSWORD: lostfound
-      MYSQL_ROOT_PASSWORD: lostfound-root
-    volumes:
-      - db-data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ulostfound", "-plostfound"]
-      interval: 5s
-      timeout: 3s
-      retries: 30
-
-  api:
-    build: ./api
-    depends_on:
-      db:
-        condition: service_healthy
-    environment:
-      DB_URL: jdbc:mysql://db:3306/lostfound
-      DB_USER: lostfound
-      DB_PASSWORD: lostfound
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@lostfound.test}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me}
-      API_DELAY_MS: ${API_DELAY_MS:-0}
-      API_FAIL_RATE: ${API_FAIL_RATE:-0}
+      MYSQL_ROOT_PASSWORD: root
     ports:
-      - "8080:8080"
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
 
 volumes:
-  db-data:
+  mysql-data:
