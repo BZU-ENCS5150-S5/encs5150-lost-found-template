@@ -2,16 +2,16 @@
 
 ```text
 .
-├── app/                     Android app (open the repo root in Android Studio)
-└── server/
-    ├── api/                 Spring Boot project (open in IntelliJ)
-    └── docker-compose.yml   MySQL + the Spring Boot server
+├── app/                 Android app (open the repo root in Android Studio)
+├── server/api/          Spring Boot project (open in IntelliJ)
+└── docker-compose.yml   MySQL + the Spring Boot server
 ```
 
 ## Run the server
 
+From the repo root:
+
 ```sh
-cd server
 docker compose up -d --build
 ```
 
